@@ -4792,6 +4792,11 @@ export default function ChatView(props: ChatViewProps) {
           onAddPullRequest={addPullRequestSurfaceStable}
           onAddPullRequests={addPullRequestsSurfaceStable}
           onAddDevice={addDeviceSurfaceStable}
+          onAddTodos={
+            isServerThread && activeThreadRef
+              ? () => useRightPanelStore.getState().open(activeThreadRef, "todos")
+              : undefined
+          }
           onAddWork={
             isServerThread && activeThreadRef
               ? () => useRightPanelStore.getState().open(activeThreadRef, "work")

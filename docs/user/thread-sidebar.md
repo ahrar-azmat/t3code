@@ -131,6 +131,12 @@ Edit a decision, give it an expiry in your device’s local time, or revoke it. 
 
 These are shared settings, visible to clients that can read the environment’s settings. Scope controls delivery to agents. Use only non-sensitive instructions. Writing requires both settings and agent-operation permissions.
 
+## Todos
+
+On web and desktop, open **Todos** from the right panel’s **+** menu or run **Show todos**. The first list belongs to the lead. Each linked subagent has a group below it. Use **Open only** to hide completed steps, the arrow to open an agent, and **Refresh** to request updated lists.
+
+Counts include reported steps in the latest list from each thread. A stopped agent's unfinished step stays open. A provider without a readable task list or a child on a different server is marked unavailable and contributes no steps. A missing list does not mean the agent finished.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.

@@ -30,6 +30,7 @@ const RIGHT_PANEL_KINDS = [
   "terminal",
   "pull-request",
   "pull-requests",
+  "todos",
   "work",
   "subagents",
   "issue",
@@ -95,6 +96,7 @@ export type RightPanelSurface =
       detailTab?: PullRequestDetailTab;
     }
   | { id: "pull-requests"; kind: "pull-requests" }
+  | { id: "todos"; kind: "todos" }
   | { id: "work"; kind: "work" }
   | { id: "subagents"; kind: "subagents" }
   /**
@@ -356,6 +358,8 @@ const singletonSurface = (
       return { id: "files", kind };
     case "pull-requests":
       return { id: "pull-requests", kind };
+    case "todos":
+      return { id: "todos", kind };
     case "work":
       return { id: "work", kind };
     case "subagents":
