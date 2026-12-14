@@ -23614,5 +23614,34 @@
   "a20c235845dc6f7e": "Idées et statut",
   "f98a3eced4876b0c": "Loisirs et vie",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogramme"
+  "9f218771174cc38d": "Monogramme",
+  "3bb9d2fd4b001292": "Afficher les décisions",
+  "76761b7ac7ebd970": "Décisions",
+  "4d36ce8623b5eec3": "Gérez les consignes qui persistent lorsque vous changez d’agent.",
+  "e6a26e148e451b3e": "Décision",
+  "33bd15cfb2b7953c": "Que doivent retenir les agents ?",
+  "5bab7be3246f5ac8": "Enregistrer la décision",
+  "9b706f054242acf6": "Modifier la décision",
+  "b9ed6292c9851edf": "Révoquer la décision",
+  "6c5ba8a123b847cc": "En attente des paramètres de l’environnement…",
+  "a3799f9730d6a44e": "Décisions",
+  "e909022450d1c481": "Ajouter une décision",
+  "578007989076fc83": "Les décisions actives accompagnent le prochain message même après un changement de fournisseur. Elles n’accordent aucune autorisation.",
+  "d00eaa93cce51592": "Révoquer cette décision ?",
+  "df2333fca8a502f4": "La décision ne sera plus utilisée. Les messages précédents et les agents en cours conservent leur contexte.",
+  "ce00c95ef72acdeb": "Utiliser mon dernier message",
+  "35563c3393b35874": "Expiration en heure locale (facultatif)",
+  "ce40541d4eec725f": "Choisissez une date future ou effacez l’expiration.",
+  "285c82c2eae20804": "Enregistrée dans les paramètres partagés de l’environnement. La portée détermine quels agents la reçoivent. N’incluez aucun secret.",
+  "c7b0cd514785d21e": "Impossible de confirmer la modification. Vérifiez la connexion et rouvrez la décision.",
+  "d8bdd3bfdf3ebcae": "Aucune décision pour cette discussion.",
+  "cc56385c4822c684": "Expirée",
+  "cb6e74e6f7272ee8": [
+    "Jusqu’au ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "En attente des détails de la discussion…"
 }

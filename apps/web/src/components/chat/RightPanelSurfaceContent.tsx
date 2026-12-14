@@ -39,6 +39,7 @@ import {
   loadThreadPullRequestsPanel,
 } from "./rightPanelSurfacePreload";
 
+const ThreadWorkPanel = lazy(() => import("./ThreadWorkPanel"));
 const PreviewPanel = lazy(() =>
   import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
 );
@@ -261,6 +262,12 @@ export function RightPanelSurfaceContent(props: {
       return (
         <Suspense fallback={null}>
           <ThreadPullRequestsPanel threadRef={threadRef} />
+        </Suspense>
+      );
+    case "work":
+      return (
+        <Suspense fallback={null}>
+          <ThreadWorkPanel key={scopedThreadKey(threadRef)} threadRef={threadRef} />
         </Suspense>
       );
     case "subagents":

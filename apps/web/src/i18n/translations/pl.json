@@ -25187,5 +25187,34 @@
   "a20c235845dc6f7e": "Pomysły i status",
   "f98a3eced4876b0c": "Rozrywka i życie",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogram"
+  "9f218771174cc38d": "Monogram",
+  "3bb9d2fd4b001292": "Pokaż decyzje",
+  "76761b7ac7ebd970": "Decyzje",
+  "4d36ce8623b5eec3": "Zarządzaj instrukcjami zachowywanymi po zmianie agenta.",
+  "e6a26e148e451b3e": "Decyzja",
+  "33bd15cfb2b7953c": "Co mają zapamiętać agenci?",
+  "5bab7be3246f5ac8": "Zapisz decyzję",
+  "9b706f054242acf6": "Edytuj decyzję",
+  "b9ed6292c9851edf": "Cofnij decyzję",
+  "6c5ba8a123b847cc": "Oczekiwanie na ustawienia środowiska…",
+  "a3799f9730d6a44e": "Decyzje",
+  "e909022450d1c481": "Dodaj decyzję",
+  "578007989076fc83": "Aktywne decyzje zostaną dołączone do kolejnej wiadomości nawet po zmianie dostawcy. Nie nadają uprawnień.",
+  "d00eaa93cce51592": "Cofnąć tę decyzję?",
+  "df2333fca8a502f4": "Decyzja nie będzie już stosowana. Wcześniejsze wiadomości i trwające zadania zachowają kontekst.",
+  "ce00c95ef72acdeb": "Użyj mojej ostatniej wiadomości",
+  "35563c3393b35874": "Wygasa według czasu lokalnego (opcjonalnie)",
+  "ce40541d4eec725f": "Wybierz przyszły termin lub usuń datę wygaśnięcia.",
+  "285c82c2eae20804": "Zapisano we wspólnych ustawieniach środowiska. Zakres określa, którzy agenci ją otrzymają. Pomiń sekrety.",
+  "c7b0cd514785d21e": "Nie potwierdzono zmiany. Sprawdź połączenie i ponownie otwórz decyzję.",
+  "d8bdd3bfdf3ebcae": "Ten wątek nie ma jeszcze decyzji.",
+  "cc56385c4822c684": "Wygasła",
+  "cb6e74e6f7272ee8": [
+    "Do ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "Oczekiwanie na szczegóły wątku…"
 }

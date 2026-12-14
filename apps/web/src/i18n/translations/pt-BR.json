@@ -23515,5 +23515,34 @@
   "a20c235845dc6f7e": "Ideias e status",
   "f98a3eced4876b0c": "Lazer e vida",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monograma"
+  "9f218771174cc38d": "Monograma",
+  "3bb9d2fd4b001292": "Mostrar decisões",
+  "76761b7ac7ebd970": "Decisões",
+  "4d36ce8623b5eec3": "Gerencie instruções que persistem ao trocar de agente.",
+  "e6a26e148e451b3e": "Decisão",
+  "33bd15cfb2b7953c": "O que os agentes devem lembrar?",
+  "5bab7be3246f5ac8": "Salvar decisão",
+  "9b706f054242acf6": "Editar decisão",
+  "b9ed6292c9851edf": "Revogar decisão",
+  "6c5ba8a123b847cc": "Aguardando configurações do ambiente…",
+  "a3799f9730d6a44e": "Decisões",
+  "e909022450d1c481": "Adicionar decisão",
+  "578007989076fc83": "As decisões ativas acompanham a próxima mensagem mesmo ao trocar de provedor. Elas não concedem permissões.",
+  "d00eaa93cce51592": "Revogar esta decisão?",
+  "df2333fca8a502f4": "A decisão deixará de ser usada. Mensagens anteriores e agentes em execução mantêm o contexto.",
+  "ce00c95ef72acdeb": "Usar minha última mensagem",
+  "35563c3393b35874": "Expira no horário local (opcional)",
+  "ce40541d4eec725f": "Escolha uma data futura ou remova a expiração.",
+  "285c82c2eae20804": "Salva nas configurações compartilhadas do ambiente. O escopo define quais agentes a recebem. Omita segredos.",
+  "c7b0cd514785d21e": "Não foi possível confirmar a alteração. Verifique a conexão e reabra a decisão.",
+  "d8bdd3bfdf3ebcae": "Ainda não há decisões para esta conversa.",
+  "cc56385c4822c684": "Expirada",
+  "cb6e74e6f7272ee8": [
+    "Até ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "Aguardando detalhes da conversa…"
 }

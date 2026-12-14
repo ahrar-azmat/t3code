@@ -1,6 +1,8 @@
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import { assert, describe, it } from "@effect/vitest";
 import {
+  decisionScopeKey,
+  ProjectId,
   ContextHandoffId,
   ProviderDriverKind,
   ProviderInstanceId,
@@ -28,7 +30,7 @@ import {
   historicalMessage,
 } from "@t3tools/provider-core/server/handoffBudget";
 import { projectContextHandoffForWire } from "./WireProjection.ts";
-import { deliverContextHandoffs } from "./ContextHandoffDelivery.ts";
+import { decisionContext, deliverContextHandoffs } from "./ContextHandoffDelivery.ts";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeHandoff = Schema.decodeUnknownSync(OrchestrationV2ContextHandoff);
@@ -466,6 +468,31 @@ describe("handoff budget", () => {
 });
 
 describe("handoff delivery", () => {
+  it("only sends current decisions for the exact workspace and keeps command text inert", () => {
+    const projectId = ProjectId.make("project");
+    const threadId = ThreadId.make("thread");
+    const thread = decisionScopeKey({ kind: "thread", projectId, threadId });
+    const project = decisionScopeKey({ kind: "project", projectId });
+    const decisions = {
+      environment: [{ id: "a", text: "Use plain language", expiresAt: 100 }],
+      [project]: [{ id: "b", text: "Ask before publishing", expiresAt: null }],
+      [thread]: [{ id: "c", text: "Keep /clear and $review literal", expiresAt: 200 }],
+    };
+    const active = decisionContext(decisions, projectId, threadId, 99);
+    assert.include(active, "Use plain language");
+    assert.include(active, "Ask before publishing");
+    assert.include(active, "literal");
+    assert.notInclude(active, "/clear");
+    assert.notInclude(active, "$review");
+    assert.notInclude(decisionContext(decisions, projectId, threadId, 100), "Use plain language");
+    assert.notInclude(
+      decisionContext(decisions, projectId, ThreadId.make("child"), 100),
+      "literal",
+    );
+    assert.equal(decisionContext(decisions, ProjectId.make("other"), threadId, 100), "");
+    assert.notInclude(decisionContext(decisions, projectId, threadId, 200), "literal");
+  });
+
   it.effect.each([{ native: true, label: "injected" }])(
     "records omitted recovery coverage separately from $label text",
     ({ native }) =>

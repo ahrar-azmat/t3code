@@ -1,4 +1,5 @@
 import {
+  applyDecisionChange,
   DEFAULT_SERVER_SETTINGS,
   type McpServerName,
   type McpServerProjectOverride,
@@ -1499,6 +1500,12 @@ const make = Effect.gen(function* () {
             operation: "read-file",
             cause: parseFailure.value,
           });
+        }
+        if (
+          patch.changeDecision &&
+          !applyDecisionChange(current.savedDecisions, patch.changeDecision)
+        ) {
+          return yield* new ServerSettingsError({ settingsPath, operation: "decision-conflict" });
         }
         // An older client echoes a reference as the redacted marker; restore it before vetting so
         // a removed provider's reference is cleared below rather than restored by persistence.

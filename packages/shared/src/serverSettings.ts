@@ -1,5 +1,6 @@
 import type { ModelPreferences } from "@t3tools/contracts/settings";
 import {
+  applyDecisionChange,
   DEFAULT_MODEL_BY_PROVIDER,
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
@@ -434,6 +435,7 @@ export function applyServerSettingsPatch(
     sourceControlHosts: sourceControlHostsPatch,
     usagePriceOverrides: usagePriceOverridesPatch,
     usageModelAliases: usageModelAliasesPatch,
+    changeDecision,
     mcpServers: mcpServersPatch,
     removeProjectMcpServer,
     setAgentMcpServerOff,
@@ -689,6 +691,12 @@ export function applyServerSettingsPatch(
           ),
         }
       : {}),
+    ...(changeDecision === undefined
+      ? {}
+      : {
+          savedDecisions:
+            applyDecisionChange(current.savedDecisions, changeDecision) ?? current.savedDecisions,
+        }),
     ...(usageModelAliasesPatch !== undefined
       ? {
           usageModelAliases: mergeSettingsEntries(

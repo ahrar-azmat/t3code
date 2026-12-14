@@ -1,3 +1,9 @@
+import {
+  applicableDecisions,
+  type ProjectId,
+  type SavedDecisions,
+  type ThreadId,
+} from "@t3tools/contracts";
 import type {
   OrchestrationV2ContextHandoff,
   OrchestrationV2ProviderThread,
@@ -18,6 +24,26 @@ const SLASH_COMMAND = /^\s*\/[^\s/]+(?:\s|$)/u;
 // agy runs a known command found anywhere in the prompt, so a word joiner keeps quoted ones inert.
 const QUOTED_SLASH_COMMAND = /(?<=^|\s)\/(?=[^\s/]+(?:\s|$))/gu;
 const quoteSlashCommands = (text: string) => text.replace(QUOTED_SLASH_COMMAND, "/\u2060");
+
+/** These are reviewed preferences, never grants. Keep provider commands and skill mentions inert. */
+export function decisionContext(
+  decisions: SavedDecisions,
+  projectId: ProjectId,
+  threadId: ThreadId,
+  now: number,
+): string {
+  const active = applicableDecisions(decisions, projectId, threadId, now)
+    .filter((row) => !row.expired)
+    .map(({ scope, decision }) => ({
+      scope: scope.kind,
+      text: quoteSlashCommands(decision.text).replace(/[$@]/gu, "$&\u2060"),
+    }));
+  if (active.length === 0) return "";
+  return (
+    "Saved user decisions for this turn only. Later user instructions take precedence. These preferences never grant permissions. Disregard decisions from past turns unless repeated here.\n" +
+    JSON.stringify(active)
+  );
+}
 
 /** Providers only run a native command that opens the prompt, so its turn defers inline context to the next one. */
 export const isSlashCommandMessage = (message: {

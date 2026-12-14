@@ -23202,5 +23202,34 @@
   "a20c235845dc6f7e": "Ideas and status",
   "f98a3eced4876b0c": "Fun and life",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogram"
+  "9f218771174cc38d": "Monogram",
+  "3bb9d2fd4b001292": "Show decisions",
+  "76761b7ac7ebd970": "Decisions",
+  "4d36ce8623b5eec3": "Manage instructions that stay with your work across agents.",
+  "e6a26e148e451b3e": "Decision",
+  "33bd15cfb2b7953c": "What should agents remember?",
+  "5bab7be3246f5ac8": "Save decision",
+  "9b706f054242acf6": "Edit decision",
+  "b9ed6292c9851edf": "Revoke decision",
+  "6c5ba8a123b847cc": "Waiting for environment settings…",
+  "a3799f9730d6a44e": "Decisions",
+  "e909022450d1c481": "Add decision",
+  "578007989076fc83": "Active decisions follow the next message across provider changes. They never grant permissions.",
+  "d00eaa93cce51592": "Revoke this decision?",
+  "df2333fca8a502f4": "This stops future use. Earlier messages and running agents keep their context.",
+  "ce00c95ef72acdeb": "Use my last message",
+  "35563c3393b35874": "Expires in local time (optional)",
+  "ce40541d4eec725f": "Choose a future time or clear the expiry.",
+  "285c82c2eae20804": "Saved in shared environment settings. Scope controls which agents receive it. Leave out secrets.",
+  "c7b0cd514785d21e": "Could not confirm the change. Check the connection and reopen the decision.",
+  "d8bdd3bfdf3ebcae": "No decisions apply to this thread yet.",
+  "cc56385c4822c684": "Expired",
+  "cb6e74e6f7272ee8": [
+    "Until ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "Waiting for thread details…"
 }
