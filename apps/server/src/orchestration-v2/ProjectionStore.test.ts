@@ -2211,7 +2211,7 @@ const commandReadsSkipSettledLeafNodes = Effect.gen(function* () {
           nodeId: id,
           status: "active",
           kind: "todo_list",
-          steps: [],
+          steps: [{ id: "check", text: name, status: "running" }],
         },
       });
     }
@@ -2259,6 +2259,16 @@ const commandReadsSkipSettledLeafNodes = Effect.gen(function* () {
     nodeNames(yield* store.getThreadRecords(threadId, ["nodes"])),
     nodes.map(([name]) => name).toSorted(),
   );
+  for (const n of [1, 1000]) {
+    const targets = [
+      threadId,
+      ...Array.from({ length: n - 1 }, (_, i) => ThreadId.make("unavailable-" + i)),
+    ];
+    const lists = yield* store.getThreadTodos([...targets, threadId]);
+    assert.deepEqual(lists, {
+      [threadId]: [{ id: "check", text: "active-run-todo", status: "running" }],
+    });
+  }
   // A todo list stays running after its run ends. Counted as live work, every old run of a
   // long thread would ride along with each window, with its nodes and subagents.
   const liveWindow = (yield* store.getThreadSnapshotWindow(threadId, { rowLimit: 1 })).projection;

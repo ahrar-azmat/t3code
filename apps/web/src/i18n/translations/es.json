@@ -23535,5 +23535,16 @@
       "v": "v"
     }
   ],
-  "5504d8eb3061d0aa": "Esperando detalles del hilo…"
+  "5504d8eb3061d0aa": "Esperando detalles del hilo…",
+  "1a36fb4f3465d585": "Mostrar tareas",
+  "a278889413d35ff3": "Tareas",
+  "4fcc73ff2a847cb9": "Consulta juntas las tareas del agente principal y de los subagentes.",
+  "eef559e1fd1b2b7a": "Agente principal",
+  "351544b0ecb20f05": "Tareas registradas",
+  "446adf9a96c2e901": "Lista de tareas no disponible",
+  "cdc3d8a5ccb8d70c": "No se han registrado tareas",
+  "7925c2b8aae48be7": "Todas las tareas completadas",
+  "320645731f2334b5": "No se pudieron cargar algunas listas de subagentes.",
+  "f65c53371f751a25": "Tareas",
+  "1c26acc9cd8c98fd": "Solo pendientes"
 }

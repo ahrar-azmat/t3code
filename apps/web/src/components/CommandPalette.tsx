@@ -64,6 +64,7 @@ import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
   ArrowLeftIcon,
+  ListChecksIcon,
   NotebookTabsIcon,
   BotIcon,
   BugIcon,
@@ -1825,6 +1826,16 @@ function OpenCommandPaletteDialog(props: {
         projection: activeThreadProjection,
         shells: activeDescendantSubagentShells,
       });
+    actionItems.push({
+      kind: "action",
+      value: "action:open-todos",
+      searchTerms: ["todos", "tasks", "agents", "checklist"],
+      title: gt`Show todos`,
+      icon: <ListChecksIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        useRightPanelStore.getState().open(threadRef, "todos");
+      },
+    });
     actionItems.push({
       kind: "action",
       value: "action:open-decisions",
