@@ -117,6 +117,20 @@ Merging or closing a PR can settle the thread if you opened it there, checked it
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
 - **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show/hide rows.
 
+## Decisions
+
+On web and desktop, run **Show decisions** in the command palette or choose **Decisions** from the right panel’s **+** menu. Choose **Add decision** and enter a preference or start from **Use my last message**. Review the text and scope before saving.
+
+- **Thread** applies to this conversation in this project. A fork or a delegated child has its own thread.
+- **Project** applies to all threads in this project on the selected environment.
+- **Environment** applies to all projects on this server.
+
+The server supplies applicable decisions as context on ordinary turns across provider switches and compaction. Provider commands keep their original text. Saving a decision does not interrupt a running turn or grant permission. The panel shows all matching scopes so you can resolve conflicting advice.
+
+Edit a decision, give it an expiry in your device’s local time, or revoke it. An expired decision stays visible for review. Revoking removes it from future context, but cannot erase earlier messages or make a running agent forget them. A concurrent edit must be reopened before you can save over it.
+
+These are shared settings, visible to clients that can read the environment’s settings. Scope controls delivery to agents. Use only non-sensitive instructions. Writing requires both settings and agent-operation permissions.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.

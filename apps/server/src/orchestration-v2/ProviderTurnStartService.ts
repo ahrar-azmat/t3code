@@ -80,6 +80,7 @@ import {
 import {
   deliverContextHandoffs,
   isSlashCommandMessage,
+  decisionContext,
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
@@ -1754,6 +1755,25 @@ export const layer: Layer.Layer<
         manualResume,
         supportsReceipts: session.supportsRestartSteerReceipts?.() === true,
       }).pipe(Effect.provideService(ProjectionStore.ProjectionStoreV2, projectionStore));
+      const readDecisions = Effect.gen(function* () {
+        if (slashCommand || goalCommand || isProviderCommand(providerMessage)) return "";
+        const settings = yield* serverSettings.getSettings;
+        return decisionContext(
+          settings.savedDecisions,
+          projection.thread.projectId,
+          projection.thread.id,
+          DateTime.toEpochMillis(yield* DateTime.now),
+        );
+      });
+      const reservedDecisions = yield* Effect.result(readDecisions);
+      if (reservedDecisions._tag === "Failure") {
+        yield* settleStartFailure({
+          signal: "decision-read-failed",
+          title: "Could not read saved decisions",
+          error: reservedDecisions.failure,
+        });
+        return;
+      }
       // Part of the user text, so every way a turn starts carries it, after the user's own words.
       const userText =
         run.outputSchema === undefined || goalCommand || isProviderCommand(providerMessage)
@@ -1960,7 +1980,10 @@ export const layer: Layer.Layer<
             return handoffBudget({
               tokenCap,
               modelContextWindow,
-              userText: restartNote === "" ? userText : `${restartNote}\n\n${userText}`,
+              userText: withInlineContext(
+                reservedDecisions.success,
+                restartNote === "" ? userText : `${restartNote}\n\n${userText}`,
+              ),
               attachments: promptAttachments,
               providerThread: budgetProviderThread,
               nativeContextEstimate:
@@ -2990,6 +3013,23 @@ export const layer: Layer.Layer<
       const startWithHandoffs = Effect.fn("ProviderTurnStartService.startWithHandoffs")(
         function* (turnInput: Parameters<typeof session.startTurn>[0], compact = false) {
           const { providerThread: targetThread, retryHandoff } = deliveryTarget;
+          // A queued start or retry may outlive an edit, expiry or revocation.
+          const decisions = compact ? "" : yield* readDecisions;
+          if (
+            decisions !== "" &&
+            withInlineContext(decisions, expandAssistantCitationsForProvider(userText)).length >
+              PROVIDER_SEND_TURN_MAX_INPUT_CHARS
+          ) {
+            return yield* new ProviderAdapter.ProviderAdapterTurnStartError({
+              driver: session.driver,
+              threadId: projection.thread.id,
+              providerThreadId: providerThread.id,
+              runId,
+              cause: new Error(
+                "The message and active decisions exceed the input limit. Shorten the message or edit saved decisions.",
+              ),
+            });
+          }
           const retryHandoffIds = new Set(retryHandoff.handoffs.map((handoff) => handoff.id));
           const delivery = yield* deliverContextHandoffs({
             handoffs: [...effectiveHandoffs, ...retryHandoff.handoffs],
@@ -3025,7 +3065,7 @@ export const layer: Layer.Layer<
             ),
             ...(sideChatContext === "" || sideChatHandoff === undefined ? [] : [sideChatHandoff]),
           ];
-          const context = [delivery.context, sideChatContext, restartNote]
+          const context = [delivery.context, sideChatContext, restartNote, decisions]
             .filter((part) => part !== "")
             .join("\n\n");
           const { restartContinuationOfRunId: _resumedRunId, ...promptedInput } = turnInput;

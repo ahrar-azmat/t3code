@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
+  decisionScopeKey,
   DEFAULT_SERVER_SETTINGS,
   type ManagedPolicyDocument,
   ModelSelection,
@@ -112,6 +113,32 @@ function strictSecretReferencePaths(
 }
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings", (it) => {
+  it.effect("retains concurrent decisions and rejects a stale edit even after revocation", () =>
+    Effect.gen(function* () {
+      const service = yield* ServerSettingsModule.ServerSettingsService;
+      const config = yield* ServerConfig.ServerConfig;
+      const fs = yield* FileSystem.FileSystem;
+      const scope = { kind: "project" as const, projectId: ProjectId.make("example") };
+      const one = { id: "one", text: "Host browser", expiresAt: null };
+      const two = { id: "two", text: "No uploads", expiresAt: null };
+      const change = (previous: typeof one | null, next: typeof one | null) =>
+        service.updateSettings({ changeDecision: { scope, previous, next } });
+      yield* change(null, one);
+      yield* change(null, two);
+      const revised = { ...one, text: "Use the test profile" };
+      yield* change(one, revised);
+      const stale = yield* Effect.flip(change(one, null));
+      assert.equal(stale.operation, "decision-conflict");
+      const persisted = yield* decodeServerSettingsJson(
+        yield* fs.readFileString(config.settingsPath),
+      );
+      assert.deepEqual(persisted.savedDecisions[decisionScopeKey(scope)], [revised, two]);
+      yield* change(revised, null);
+      assert.equal((yield* Effect.flip(change(revised, one))).operation, "decision-conflict");
+      assert.deepEqual((yield* change(two, null)).savedDecisions, {});
+    }).pipe(Effect.provide(layerServerSettings())),
+  );
+
   it.effect("persists and broadcasts model preferences to other connected clients", () =>
     Effect.scoped(
       Effect.gen(function* () {

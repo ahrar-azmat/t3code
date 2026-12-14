@@ -23577,5 +23577,34 @@
   "a20c235845dc6f7e": "Ideen und Status",
   "f98a3eced4876b0c": "Freizeit und Leben",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogramm"
+  "9f218771174cc38d": "Monogramm",
+  "3bb9d2fd4b001292": "Entscheidungen anzeigen",
+  "76761b7ac7ebd970": "Entscheidungen",
+  "4d36ce8623b5eec3": "Anweisungen für alle beteiligten Agenten verwalten.",
+  "e6a26e148e451b3e": "Entscheidung",
+  "33bd15cfb2b7953c": "Was sollen sich Agenten merken?",
+  "5bab7be3246f5ac8": "Entscheidung speichern",
+  "9b706f054242acf6": "Entscheidung bearbeiten",
+  "b9ed6292c9851edf": "Entscheidung widerrufen",
+  "6c5ba8a123b847cc": "Warten auf die Umgebungseinstellungen…",
+  "a3799f9730d6a44e": "Entscheidungen",
+  "e909022450d1c481": "Entscheidung hinzufügen",
+  "578007989076fc83": "Aktive Entscheidungen begleiten die nächste Nachricht auch nach einem Anbieterwechsel. Sie erteilen keine Rechte.",
+  "d00eaa93cce51592": "Diese Entscheidung widerrufen?",
+  "df2333fca8a502f4": "Dies beendet die künftige Verwendung. Frühere Nachrichten und laufende Agenten behalten ihren Kontext.",
+  "ce00c95ef72acdeb": "Letzte Nachricht verwenden",
+  "35563c3393b35874": "Ablaufzeit vor Ort (optional)",
+  "ce40541d4eec725f": "Wähle einen späteren Zeitpunkt oder lösche das Ablaufdatum.",
+  "285c82c2eae20804": "In den geteilten Umgebungseinstellungen gespeichert. Der Geltungsbereich bestimmt, welche Agenten die Entscheidung erhalten. Keine Geheimnisse eintragen.",
+  "c7b0cd514785d21e": "Änderung nicht bestätigt. Prüfe die Verbindung und öffne die Entscheidung erneut.",
+  "d8bdd3bfdf3ebcae": "Noch keine Entscheidungen für diesen Thread.",
+  "cc56385c4822c684": "Abgelaufen",
+  "cb6e74e6f7272ee8": [
+    "Bis ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "Warten auf Thread-Details…"
 }

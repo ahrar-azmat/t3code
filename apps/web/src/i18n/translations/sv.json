@@ -23343,5 +23343,34 @@
   "a20c235845dc6f7e": "Idéer och status",
   "f98a3eced4876b0c": "Fritid och liv",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogram"
+  "9f218771174cc38d": "Monogram",
+  "3bb9d2fd4b001292": "Visa beslut",
+  "76761b7ac7ebd970": "Beslut",
+  "4d36ce8623b5eec3": "Hantera instruktioner som följer med vid agentbyte.",
+  "e6a26e148e451b3e": "Beslut",
+  "33bd15cfb2b7953c": "Vad ska agenterna komma ihåg?",
+  "5bab7be3246f5ac8": "Spara beslut",
+  "9b706f054242acf6": "Redigera beslut",
+  "b9ed6292c9851edf": "Återkalla beslut",
+  "6c5ba8a123b847cc": "Väntar på miljöinställningar…",
+  "a3799f9730d6a44e": "Beslut",
+  "e909022450d1c481": "Lägg till beslut",
+  "578007989076fc83": "Aktiva beslut följer med nästa meddelande även när du byter leverantör. De ger inga behörigheter.",
+  "d00eaa93cce51592": "Återkalla beslutet?",
+  "df2333fca8a502f4": "Beslutet används inte längre. Tidigare meddelanden och aktiva agenter behåller sin kontext.",
+  "ce00c95ef72acdeb": "Använd mitt senaste meddelande",
+  "35563c3393b35874": "Löper ut i lokal tid (valfritt)",
+  "ce40541d4eec725f": "Välj en tid i framtiden eller ta bort sluttiden.",
+  "285c82c2eae20804": "Sparas i delade miljöinställningar. Omfattningen avgör vilka agenter som får beslutet. Utelämna hemligheter.",
+  "c7b0cd514785d21e": "Ändringen kunde inte bekräftas. Kontrollera anslutningen och öppna beslutet igen.",
+  "d8bdd3bfdf3ebcae": "Inga beslut gäller för den här tråden än.",
+  "cc56385c4822c684": "Utgått",
+  "cb6e74e6f7272ee8": [
+    "Till ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "5504d8eb3061d0aa": "Väntar på trådinformation…"
 }

@@ -64,6 +64,7 @@ import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
   ArrowLeftIcon,
+  NotebookTabsIcon,
   BotIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
@@ -1824,6 +1825,16 @@ function OpenCommandPaletteDialog(props: {
         projection: activeThreadProjection,
         shells: activeDescendantSubagentShells,
       });
+    actionItems.push({
+      kind: "action",
+      value: "action:open-decisions",
+      searchTerms: ["decisions", "instructions", "memory", "preferences"],
+      title: gt`Show decisions`,
+      icon: <NotebookTabsIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        useRightPanelStore.getState().open(threadRef, "work");
+      },
+    });
     actionItems.push({
       kind: "action",
       value: "action:open-thread-subagents",

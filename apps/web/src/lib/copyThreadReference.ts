@@ -315,6 +315,7 @@ export function resolveActiveReferenceCopyTarget(
         );
       }
       case "pull-requests":
+      case "work":
       case "subagents":
       case "device":
       case "terminal":
